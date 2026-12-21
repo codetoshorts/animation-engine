@@ -105,7 +105,7 @@ def main():
 
         good, secs = frame()
         png = os.path.join(out, "u1", "00000.png")
-        if good and compile_first:
+        if good and compile_first and secs > 20:  # it really compiled: time the frame again
             say(OK, "GPU kernel compile", f"one time only: {secs:.0f} s (cached in {kdir})")
             good, secs = frame()
         if good:
