@@ -13,7 +13,7 @@ Here is one verified fact: <YOUR FACT>. Write a comedy told in second person, to
 ```
 
 Why "stop at the storyboard": you read the story before a single frame gets built.
-The structure the skill uses (GUIDE.md, step 2): crazy first frame, someone to mock, escalation,
-twist with a pause right before it, told to YOU, one real fact in one sentence, payoff of the opening joke.
+The seven-part structure the skill uses (GUIDE.md, step 2): Weird first line · "You see…" · Someone laughs ·
+But / Then / So · Visual climax · "You see…" (the real reason) · Dry ending, loop.
 
 Output: `STORY.md` (shots, one narration line each, cast list).

@@ -15,15 +15,15 @@ When it says *Ready*, type `/animation-engine`.
 Start from **one verified fact** (with a source you checked). Prompt: [`prompts/1_story.md`](prompts/1_story.md).
 "Stop at the storyboard": read the story before a single frame gets built.
 
-A structure that works for short comedy shorts:
+The seven-part structure (from the transcripts of fifteen viral 3D shorts):
 
-1. A crazy action in the very first frame.
-2. Someone to make fun of.
-3. An escalation.
-4. A twist, with a long pause right before it.
-5. An explanation told to **you**, in second person.
-6. One real fact, said in a single sentence.
-7. An ending that pays off the joke from the start.
+1. **Weird first line** — the strange, concrete picture, no context ("You just got thrown out of a plane.").
+2. **"You see…"** — the context, in the second or third sentence.
+3. **Someone laughs** — a boss, rival or neighbour mocks the hero with one funny line of dialogue.
+4. **But / Then / So** — escalation: it looks like the wrong choice, with one concrete number.
+5. **Visual climax** — the big picture, right before the explanation.
+6. **"You see…" (the real reason)** — the real fact, in one to three simple sentences, told to **you**.
+7. **Dry ending, loop** — no like/subscribe; end so the video can start again.
 
 Output: `STORY.md` and `script.txt` with one line per shot, written `N | text`.
 
