@@ -2,6 +2,7 @@
 """Checks this machine for animation-engine and says what is missing. Installs nothing.
 
     python3 animation-engine/doctor.py             everything, including ONE test frame (270x480, 8 samples), timed
+                                                   (first GPU render: Cycles kernel compile is timed apart, then the frame again)
     python3 animation-engine/doctor.py --no-render skip the test frame
 Checks: Python and packages, git, ffmpeg, Blender (version, GPU it can see), memory, free disk, ElevenLabs key present
 (yes/no only, never shown), the baked textures and the skill install."""
@@ -89,14 +90,26 @@ def main():
     say(OK if sk else WARN, "Claude Code skill", sk[0] if sk else "not installed: run install.sh")
     if bl and not o.no_render:
         out = os.path.join(paths.CACHE, "doctor")
-        shutil.rmtree(out, ignore_errors=True)
-        t = time.time()
-        rc = sp.run([sys.executable, os.path.join(REPO, "engine", "run_locked.py"), os.path.join(out, "log.txt"), "--", bl, "-b", "--factory-startup",
-                     "--python-exit-code", "1", "-P", os.path.join(REPO, "engine", "bl_render.py"), "--", "--project", os.path.join(REPO, "examples", "chairlift"),
-                     "--shot", "1", "--res", "270", "--samples", "8", "--blur", "0", "--out", out, "--frames", "0"]).returncode
+        kdir = os.path.expanduser(os.path.join("~", ".cache", "cycles", "kernels"))
+        compile_first = bool(gpu) and not (os.path.isdir(kdir) and os.listdir(kdir))
+        if compile_first:
+            print(f" {WARN} first GPU render with this Blender: Cycles compiles its GPU kernels once (can take ~5 min), then it is fast", flush=True)
+
+        def frame():
+            shutil.rmtree(out, ignore_errors=True)
+            t = time.time()
+            rc = sp.run([sys.executable, os.path.join(REPO, "engine", "run_locked.py"), os.path.join(out, "log.txt"), "--", bl, "-b", "--factory-startup",
+                         "--python-exit-code", "1", "-P", os.path.join(REPO, "engine", "bl_render.py"), "--", "--project", os.path.join(REPO, "examples", "chairlift"),
+                         "--shot", "1", "--res", "270", "--samples", "8", "--blur", "0", "--out", out, "--frames", "0"]).returncode
+            return rc == 0 and os.path.exists(os.path.join(out, "u1", "00000.png")), time.time() - t
+
+        good, secs = frame()
         png = os.path.join(out, "u1", "00000.png")
-        if rc == 0 and os.path.exists(png):
-            say(OK, "Test frame", f"270x480, 8 samples: {time.time() - t:.1f} s (scene build included) -> {png}")
+        if good and compile_first:
+            say(OK, "GPU kernel compile", f"one time only: {secs:.0f} s (cached in {kdir})")
+            good, secs = frame()
+        if good:
+            say(OK, "Test frame", f"270x480, 8 samples: {secs:.1f} s (scene build included) -> {png}")
         else:
             say(BAD, "Test frame", f"failed: read {os.path.join(out, 'log.txt')}")
     print()

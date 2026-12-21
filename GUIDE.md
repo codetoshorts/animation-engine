@@ -8,6 +8,8 @@ Commands assume your short lives in the current folder and the engine was cloned
 Paste the one-line prompt from the [README](README.md) into Claude Code inside an empty folder. It clones the repo,
 runs `install.sh` and `doctor.py`. The doctor checks Python, ffmpeg, Blender, the GPU Blender can see, memory, free
 disk and your ElevenLabs key (present or not, never shown), then renders one test frame and times it.
+The very first GPU render with a new Blender install compiles the Cycles GPU kernels once (about 5 minutes on an
+M5 Pro); the doctor says so, then times the frame again.
 When it says *Ready*, type `/animation-engine`.
 
 ## 2. Story with Claude
