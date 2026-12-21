@@ -16,8 +16,20 @@ Optional PROJECT/voice_fix.json (empty by default) for hand fixes after you list
 import argparse
 import json
 import os
+import sys
 import re
 import subprocess
+
+try:
+    import numpy  # noqa: F401  (install.sh puts numpy/Pillow/scipy in the repo's .venv)
+except ImportError:  # plain python3 without numpy: run this script again with the .venv python
+    _d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(3):
+        for _v in (os.path.join(_d, ".venv", "bin", "python"), os.path.join(_d, ".venv", "Scripts", "python.exe")):
+            if os.path.exists(_v) and os.path.abspath(sys.executable) != _v and os.path.isfile(sys.argv[0]):
+                os.execv(_v, [_v, os.path.abspath(sys.argv[0]), *sys.argv[1:]])
+        _d = os.path.dirname(_d)
+    raise
 
 import numpy as np
 

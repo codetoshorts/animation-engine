@@ -23,6 +23,16 @@ import sys
 import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+try:
+    import numpy  # noqa: F401  (install.sh puts numpy/Pillow/scipy in the repo's .venv)
+except ImportError:  # plain python3 without numpy: run this script again with the .venv python
+    _d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(3):
+        for _v in (os.path.join(_d, ".venv", "bin", "python"), os.path.join(_d, ".venv", "Scripts", "python.exe")):
+            if os.path.exists(_v) and os.path.abspath(sys.executable) != _v and os.path.isfile(sys.argv[0]):
+                os.execv(_v, [_v, os.path.abspath(sys.argv[0]), *sys.argv[1:]])
+        _d = os.path.dirname(_d)
+    raise
 sys.path.insert(0, REPO)
 from engine import paths  # noqa: E402
 from engine.shots import Plan  # noqa: E402
@@ -102,7 +112,7 @@ class Job:
             for k in ks:
                 self.set_aside(os.path.join(self.raw, f"u{k}"))
         total = sum(len(self.missing(k)) for k in ks)
-        done, t0 = 0, time.time()
+        done, t0, first = 0, time.time(), None
         print(f"missing {total} frames", flush=True)
         for k in ks:
             g, n = self.P.span(k)
@@ -125,8 +135,14 @@ class Job:
                 q = len(F) - len(self.missing(k))
                 done += q
                 stuck = stuck + 1 if q == 0 else 0
-                s = (time.time() - t0) / max(1, done)
-                print(f"{time.strftime('%H:%M')} shot {k}: {n - len(F) + q}/{n}   left {total - done} (about {(total - done) * s / 3600:.1f} h at {s:.1f} s/frame)", flush=True)
+                if first is None:  # the first turn can include the one-time GPU kernel compile: keep it out of the estimate
+                    first = (time.time(), done)
+                    note = "  (first turn: may include a one-time GPU kernel compile)" if time.time() - t0 > 60 else ""
+                    s = (time.time() - t0) / max(1, done)
+                else:
+                    note = ""
+                    s = (time.time() - first[0]) / max(1, done - first[1])
+                print(f"{time.strftime('%H:%M')} shot {k}: {n - len(F) + q}/{n}   left {total - done} (about {(total - done) * s / 3600:.1f} h at {s:.1f} s/frame){note}", flush=True)
                 if stuck >= 2:
                     sys.exit(f"STOPPED: shot {k} is not moving; read the end of {self.log}")
         return t0

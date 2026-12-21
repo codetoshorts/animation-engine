@@ -22,5 +22,5 @@ python3 animation-engine/engine/render.py animation-engine/examples/chairlift --
 python3 animation-engine/engine/review.py sheet animation-engine/examples/chairlift/renders/preview/frames review/contact.jpg --every 5
 ```
 
-Render time: run `doctor.py` first; it times one 270×480 frame of shot 1 on your machine.
+Render time: run `doctor.py` first; it times one 432×768 preview frame of shot 1 on your machine.
 There is no audio file here: without `voice/voice.wav` the montage is silent.
