@@ -22,7 +22,7 @@ flat cartoon characters (cards) inside a detailed 3D world, with real camera mov
 5. **Review** — contact sheets (one frame every N), black-frame check.
 6. **Measure, don't ask for "better"** — head ratio, rim light vs cheek.
 
-| | |
+| File | What it is |
 |---|---|
 | [GUIDE.md](GUIDE.md) | free step-by-step guide |
 | [prompts/](prompts/) | the 5 prompts from the video |
