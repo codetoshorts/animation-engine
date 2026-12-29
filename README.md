@@ -8,6 +8,8 @@ Install the free animation engine from https://github.com/codetoshorts/animation
 
 Then type `/animation-engine` and give it one idea.
 
+**[Already installed? Here are the prompts from the video, to copy](prompts/).**
+
 Free skill + free guide. No course, no paid tier.
 
 ---
@@ -25,7 +27,7 @@ flat cartoon characters (cards) inside a detailed 3D world, with real camera mov
 | File | What it is |
 |---|---|
 | [GUIDE.md](GUIDE.md) | free step-by-step guide |
-| [prompts/](prompts/) | the 5 prompts from the video |
+| [**prompts/**](prompts/) | **the 5 prompts from the video, to copy** |
 | [SKILL.md](SKILL.md) | the Claude Code skill |
 | [examples/chairlift](examples/chairlift) | a 3-shot example (2.7 s) |
 | [characters/kit_basic.py](characters/kit_basic.py) | a neutral character kit to draw your own cast |
