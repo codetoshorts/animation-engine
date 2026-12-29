@@ -19,6 +19,7 @@ One skill does both jobs: plan the short AND write the Blender code. Do not spli
 3. **Nothing that spends credits without a yes.** `scripts/voice.py` without `--yes` only shows characters and credits.
    Show that to the user, wait for an explicit yes in chat, then run it with `--yes`. One take at a time, max 2.
 4. **Never print, log or save the API key.** It comes only from `ELEVENLABS_API_KEY` (or `.env`). Never put it in a file you write.
+   No key? The user can connect ElevenLabs to Claude instead (official MCP server, https://api.elevenlabs.io/v1/mcp). Then make the take there, after a yes to the credits, and write `voice/voice.wav` and `timings.json` in the format of `examples/chairlift/timings.json`; `scripts/voice.py` is not needed.
 5. **Previews are cheap, finals are not.** Test with `--preview` (432×768, 12 samples). Finals: 1080×1920, 40 samples.
 6. **If the same mistake comes back, measure it** (`engine/measure.py`) and report numbers, not adjectives.
 7. **Stop at the storyboard** in step 1 and wait for the user before building anything.
