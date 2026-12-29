@@ -1,5 +1,7 @@
 # Free guide: vertical 3D animated shorts with Claude + Blender
 
+**Just want to copy and paste? [Here are the 5 prompts](prompts/README.md).** This page is the long version.
+
 Commands assume your short lives in the current folder and the engine was cloned into `./animation-engine`
 (`AE=animation-engine`). Everything here is free except your Claude plan and the voice credits of your ElevenLabs plan.
 
@@ -32,7 +34,10 @@ Output: `STORY.md` and `script.txt` with one line per shot, written `N | text`.
 ## 3. Voice first
 
 Record the voice before animating anything. If you animate first, every change in word order means re-rendering.
-Prompt: [`prompts/2_voice.md`](prompts/2_voice.md).
+**The easy way:** [copy this one block](prompts/README.md#2--voice-first) and Claude does the rest with ElevenLabs. It tells you the price and waits for your yes.
+
+<details>
+<summary>By hand, step by step</summary>
 
 1. Pick a voice in the ElevenLabs voice library and put its id in `voice.json` (copy `examples/chairlift/voice.json`).
    `speed` goes from 0.7 to 1.2 (1.2 is the API maximum). Some models accept a performance tag in brackets at the
@@ -43,6 +48,8 @@ Prompt: [`prompts/2_voice.md`](prompts/2_voice.md).
    `python3 $AE/scripts/voice_post.py .` groups them into words, trims long pauses, and writes `voice/voice.wav` and
    `timings.json`. Hand fixes after listening go in an optional `voice_fix.json` (see the script header).
 4. Optional check with local Whisper: `python3 $AE/scripts/check_words.py .`
+
+</details>
 
 ## 4. Claude directs (one agent is enough)
 
